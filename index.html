@@ -545,6 +545,106 @@ html:root[data-style="c"]{
 .styler .sw-c{background:linear-gradient(135deg,#06101C 50%,#4C8DFF 50%)}
 @media (max-width:640px){.styler{left:50%;transform:translateX(-50%)}.styler .nm{display:none}.styler-label{display:none}}
 html.a11y .styler{display:none}
+
+/* ===== Шапка и первый экран, вариант 2 ===== */
+html{scroll-padding-top:80px}
+.hdr .wrap{min-height:64px;gap:16px}
+.hdr .logo svg{height:46px}
+.all-btn{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px;border-radius:8px;border:0;background:var(--hdr-ink);color:var(--hdr);font-weight:600;cursor:pointer;white-space:nowrap}
+.all-btn .sm{display:none}
+.all-btn svg{transition:transform .15s}
+.all-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hdr .nav{gap:0}
+.hdr-search{display:none;position:relative;flex:1;min-width:0;max-width:420px}
+.hdr-search .field{display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink);border-radius:8px;padding:0 12px;min-height:42px}
+.hdr-search input{flex:1;min-width:0;border:0;background:transparent;padding:8px 0}
+.hdr-search input:focus{outline:none}
+.hdr-search .field:focus-within{box-shadow:0 0 0 3px var(--signal)}
+.hdr-tel{display:none;color:var(--hdr-ink);font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hdr-tools{margin-left:auto}
+.hdr .nav{margin-left:0}
+/* при прокрутке: вместо пунктов меню поиск и телефон, пункты уходят в бургер */
+.hdr.compact .hdr-search{display:block}
+.hdr.compact .burger{display:grid}
+.hdr.compact .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--hdr);border-bottom:1px solid color-mix(in srgb,var(--hdr-ink) 14%,transparent);padding:8px max(20px,calc((100% - 1140px)/2)) 16px}
+.hdr.compact .nav.open{display:flex}
+.hdr.compact .nav .nav-sveden{display:block}
+@media (min-width:1000px){.hdr.compact .hdr-tel{display:block}}
+
+/* меню «Все курсы» */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(0,0,0,.45);max-height:calc(100vh - 80px);overflow:auto;overscroll-behavior:contain}
+.mega .wrap{display:block;padding-block:20px 24px;min-height:0}
+.mega-list{columns:3;column-gap:24px}
+.mega-list button{display:flex;width:100%;gap:12px;justify-content:space-between;align-items:baseline;break-inside:avoid;text-align:left;border:0;background:transparent;border-radius:6px;padding:8px 10px;cursor:pointer;line-height:1.3;font-size:.95rem}
+.mega-list button:hover{background:var(--brand-soft);color:var(--brand)}
+.mega-list span{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.mega-foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding:14px 10px 0;color:var(--muted);font-size:.92rem}
+.mega-foot button{border:0;background:transparent;color:var(--brand);font-weight:600;cursor:pointer;padding:4px 0}
+
+/* подсказки поиска */
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);padding:6px;max-height:min(420px,60vh);overflow:auto}
+.sug-h{padding:8px 10px 4px;color:var(--muted);font-size:.8rem}
+.sug [role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:8px 10px;border-radius:6px;cursor:pointer;line-height:1.3}
+.sug [role=option][aria-selected=true],.sug [role=option]:hover{background:var(--brand-soft)}
+.sug b{font-weight:600;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sug small{grid-column:1;color:var(--muted);font-size:.82rem}
+.sug em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:600;font-size:.92rem;text-align:right;white-space:nowrap}
+.sug em i{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:.82rem}
+.sug .sug-all{color:var(--brand);font-weight:600;font-size:.92rem}
+.sug-none{padding:12px 10px;color:var(--muted);font-size:.92rem}
+
+/* баннер */
+.hero{overflow:visible;z-index:5}
+.hero .wrap{display:block;position:static;padding-block:38px 46px}
+.hero-text{position:relative;z-index:2;max-width:620px}
+.hero-photo{position:absolute;inset:0 0 8px auto;width:56%;z-index:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 45%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 22%,#000 45%)}
+.hero h1,:root[data-style="c"] .hero h1{font-size:clamp(1.45rem,2.9vw,2.25rem);line-height:1.15;margin-block:10px 12px}
+.hero-lead{font-size:1.02rem}
+.hero .search{position:relative;margin-top:20px}
+.hero-sum{display:flex;flex-wrap:wrap;gap:4px 22px;margin:14px 0 0;color:var(--hero-muted);font-size:.95rem}
+.hero-sum b{color:var(--hero-ink);font:700 1.25rem var(--display);margin-right:4px}
+.hero-ctas{margin-top:18px}
+.hero-ctas .btn-ghost{background:color-mix(in srgb,var(--hero) 70%,transparent)}
+#catalog{padding-top:44px}
+#catalog .section-head{margin-bottom:22px}
+#catalog .toolbar{scroll-margin-top:8px}
+.result-count button{border:0;background:transparent;color:var(--brand);font-weight:600;cursor:pointer;padding:0 0 0 8px}
+.facts{border-top:1px solid var(--line)}
+html.a11y .hero-photo{display:none}
+html.a11y .hero-text{max-width:none}
+html.a11y .search,html.a11y .hdr-search .field,html.a11y .sug{border:2px solid var(--ink)}
+
+/* образец удостоверения переехал к документам */
+.docs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:center}
+.docs-row .docs-grid{grid-template-columns:1fr 1fr}
+html.a11y .docs-row{grid-template-columns:1fr}
+#docs{overflow-x:clip}
+
+@media (max-width:1000px){.docs-row{grid-template-columns:1fr}.mega-list{columns:2}}
+@media (max-width:900px){
+  .hero-photo{position:relative;inset:auto;width:100%;height:150px}
+  .hero-photo img{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .hero .wrap{padding-block:6px 34px}
+}
+@media (max-width:640px){
+  .hdr .wrap{gap:10px;min-height:58px}
+  .hdr .logo svg{height:40px}
+  .all-btn{padding:0 12px;min-height:40px}
+  .all-btn .lg{display:none}
+  .all-btn .sm{display:inline}
+  .hdr-tools{gap:8px}
+  .mega-list{columns:1}
+  .hdr.compact .hdr-search{display:none}
+  .hero .search .btn{padding:0 16px}
+  .hero-ctas{gap:8px}
+  .hero-ctas .btn{flex:1 1 auto;padding:0 10px;font-size:.92rem}
+  .hero-lead{font-size:.95rem}
+  .hero .search .btn{font-size:0;padding:0 14px}
+  .hero .search .btn::after{content:"Найти";font-size:1rem}
+  .hero .eyebrow{font-size:.68rem;letter-spacing:.04em}
+  .docs-row .docs-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -566,8 +666,12 @@ html.a11y .styler{display:none}
 <header class="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Учебный центр ИКЦ, на главную"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 112" role="img" aria-hidden="true" focusable="false"><g transform="translate(4 4) scale(1.0)"><polygon points="0,50 50,0 50,50" transform="translate(-3.2 -3.2)" fill="#FFFFFF"/><polygon points="50,0 100,50 50,50" transform="translate(3.2 -3.2)" fill="#FFFFFF"/><polygon points="0,50 50,100 50,50" transform="translate(-3.2 3.2)" fill="#FFFFFF"/><polygon points="50,50 100,50 50,100" transform="translate(8.7 8.7)" fill="#E63B2E"/></g><g fill="#FFFFFF" transform="translate(132 14) scale(1.22)"><g><rect x="0" y="0" width="9" height="40"/><rect x="27" y="0" width="9" height="40"/><polygon points="9,26 27,0 27,14 9,40"/></g><g transform="translate(43 0)"><rect x="0" y="0" width="9" height="40"/><polygon points="9,17 21,0 32,0 17,21 9,27"/><polygon points="14,18 33,40 22,40 9,25"/></g><g transform="translate(83 0)"><rect x="0" y="0" width="9" height="40"/><rect x="25" y="0" width="9" height="40"/><rect x="0" y="31" width="39" height="9"/><rect x="31" y="31" width="8" height="17"/></g></g><text x="133" y="93" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="2.3" fill="#FFFFFF">УЧЕБНЫЙ ЦЕНТР</text></svg></a>
+    <button type="button" class="all-btn" id="allBtn" aria-expanded="false" aria-controls="mega"><span><span class="lg">Все курсы</span><span class="sm">Курсы</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+    <div class="hdr-search" id="hdrSearch" role="search">
+      <div class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hdrQ" type="search" placeholder="Найти курс" aria-label="Найти курс" autocomplete="off"></div>
+      <div class="sug" id="hdrSug" hidden></div>
+    </div>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="#catalog">Обучение</a>
       <a href="#companies">Организациям</a>
       <a href="#prices">Расписание и цены</a>
       <a href="#formats">Дистанционно</a>
@@ -576,6 +680,7 @@ html.a11y .styler{display:none}
       <a class="nav-sveden" href="#sveden">Сведения об образовательной организации</a>
     </nav>
     <div class="hdr-tools">
+      <a class="hdr-tel" href="tel:+74212414090">(4212) 41-40-90</a>
       <button class="icon-btn" id="a11yBtn" aria-pressed="false" title="Версия для слабовидящих" aria-label="Версия для слабовидящих">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -585,63 +690,34 @@ html.a11y .styler{display:none}
       </button>
     </div>
   </div>
+  <div class="mega" id="mega" hidden>
+    <div class="wrap">
+      <div class="mega-list" id="megaList"></div>
+      <div class="mega-foot"><span>Не нашли свою программу? Подберём под ваши должности и виды работ.</span><button type="button" id="megaAll"></button></div>
+    </div>
+  </div>
 </header>
 
 <main id="top">
 <section class="hero">
+  <div class="hero-photo"><img src="img/cat-fire.jpg" alt="Практическое занятие: слушатели в касках ИКЦ учатся тушить огонь огнетушителем"></div>
   <div class="wrap">
-    <div>
-      <p class="eyebrow">Хабаровск · Комсомольск-на-Амуре · дистанционно по всей России</p>
-      <h1>Обучение и аттестация по охране труда, промышленной безопасности и <em>рабочим профессиям</em></h1>
-      <p class="hero-lead">Готовим к экзаменам Ростехнадзора, Гостехнадзора и ГАДН, вносим сведения в реестр Минтруда. Учим отдельных специалистов и целые предприятия.</p>
+    <div class="hero-text">
+      <p class="eyebrow">Хабаровск · Комсомольск-на-Амуре · дистанционно</p>
+      <h1>Обучение и аттестация для <em>предприятий и специалистов</em></h1>
+      <p class="hero-lead">Охрана труда, промышленная безопасность, рабочие профессии. Готовим к экзаменам Ростехнадзора и Гостехнадзора, вносим сведения в реестр Минтруда.</p>
       <form class="search" id="heroSearch" role="search">
         <label for="heroQ" hidden>Найти курс</label>
         <input id="heroQ" type="search" placeholder="Стропальщик, Б.1, электробезопасность…" autocomplete="off">
         <button class="btn btn-brand" type="submit">Найти курс</button>
+        <div class="sug" id="heroSug" hidden></div>
       </form>
-      <div class="chips" aria-label="Популярные запросы">
-        <button class="chip" data-q="Охрана труда">Охрана труда</button>
-        <button class="chip" data-q="Электробезопасность">Электробезопасность</button>
-        <button class="chip" data-q="высоте">Работы на высоте</button>
-        <button class="chip" data-q="Стропальщик">Стропальщик</button>
-        <button class="chip" data-q="опасных грузов">Опасные грузы</button>
-      </div>
-      <dl class="hero-stats">
-        <div><dt><span class="fill">__</span> лет</dt><dd>обучаем предприятия Хабаровского края</dd></div>
-        <div><dt><span class="fill">__</span> тыс.</dt><dd>слушателей получили документы</dd></div>
-        <div><dt>470+</dt><dd>программ в 27 направлениях</dd></div>
-      </dl>
-    </div>
-
-    <div class="cert" aria-label="Образец удостоверения">
-      <div class="cert-top">
-        <b>УДОСТОВЕРЕНИЕ</b>
-        <span class="mono">№ 0417-26</span>
-      </div>
-      <p class="cert-title">о проверке знаний правил работы в электроустановках</p>
-      <dl>
-        <dt>Ф. И. О.</dt><dd>Петров Иван Сергеевич</dd>
-        <dt>Должность</dt><dd>Электромонтёр</dd>
-        <dt>Группа</dt><dd><span class="mono">IV</span> до и выше 1000 В</dd>
-        <dt>Проверка</dt><dd><span class="mono">14.10.2026</span></dd>
-        <dt>Следующая</dt><dd><span class="mono">14.10.2027</span></dd>
-      </dl>
-      <div class="cert-foot">
-        <span class="sign">Председатель комиссии ________</span>
-        <span class="stamp">УЦ<br>ИКЦ<br>Хабаровск</span>
+      <p class="hero-sum" id="heroSum"></p>
+      <div class="hero-ctas">
+        <a class="btn btn-signal" href="#catalog">Выбрать курс</a>
+        <a class="btn btn-ghost" href="#enquiry" id="orgCta">Заявка от организации</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="facts" aria-label="Коротко о центре">
-  <div class="wrap">
-    <ul>
-      <li><b>Экзамены у надзорных органов</b><span>Гостехнадзор, ГАДН, Ростехнадзор</span></li>
-      <li><b>Реестр Минтруда России</b><span>Сведения об обучении вносим сами</span></li>
-      <li><b>Практика, а не только лекции</b><span>Альпинистская горка, манекены, сварочные посты</span></li>
-      <li><b>Дистанционный формат</b><span>Учитесь с компьютера или телефона</span></li>
-    </ul>
   </div>
 </section>
 
@@ -685,6 +761,17 @@ html.a11y .styler{display:none}
       <p><b>Памятки и инструкции по охране труда</b>Магазин технической литературы «Российская академия знаний» печатает иллюстрированные памятки под заказ или делает электронную версию для телефонов сотрудников.</p>
       <a class="btn btn-ghost btn-sm" href="#enquiry">Заказать литературу</a>
     </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Коротко о центре">
+  <div class="wrap">
+    <ul>
+      <li><b>Экзамены у надзорных органов</b><span>Гостехнадзор, ГАДН, Ростехнадзор</span></li>
+      <li><b>Реестр Минтруда России</b><span>Сведения об обучении вносим сами</span></li>
+      <li><b>Практика, а не только лекции</b><span>Альпинистская горка, манекены, сварочные посты</span></li>
+      <li><b>Дистанционный формат</b><span>Учитесь с компьютера или телефона</span></li>
+    </ul>
   </div>
 </section>
 
@@ -808,11 +895,31 @@ html.a11y .styler{display:none}
       <h2>Документы и лицензии</h2>
       <p>Сведения об обучении вносим в государственные реестры, проверить документ может любой работодатель.</p>
     </div>
+    <div class="docs-row">
     <div class="docs-grid">
       <a class="doc" href="#sveden"><span class="doc-ico"></span><b>Лицензии на образовательную деятельность</b><p>НУ ДПО ИКЦ и АНО ДПО ИКЦ, выписки из реестра лицензий</p></a>
       <div class="doc"><span class="doc-ico"></span><b>Реестр обученных Минтруда</b><p>Вносим сведения об обучении по охране труда по ПП № 2464</p></div>
       <div class="doc"><span class="doc-ico"></span><b>ФИС ФРДО</b><p>Документы о повышении квалификации и переподготовке в федеральном реестре</p></div>
       <a class="doc" href="#docs" data-toast="В рабочем сайте здесь образцы удостоверений и свидетельств"><span class="doc-ico"></span><b>Образцы документов</b><p>Удостоверения, свидетельства о профессии, протоколы</p></a>
+    </div>
+    <div class="cert" aria-label="Образец удостоверения">
+      <div class="cert-top">
+        <b>УДОСТОВЕРЕНИЕ</b>
+        <span class="mono">№ 0417-26</span>
+      </div>
+      <p class="cert-title">о проверке знаний правил работы в электроустановках</p>
+      <dl>
+        <dt>Ф. И. О.</dt><dd>Петров Иван Сергеевич</dd>
+        <dt>Должность</dt><dd>Электромонтёр</dd>
+        <dt>Группа</dt><dd><span class="mono">IV</span> до и выше 1000 В</dd>
+        <dt>Проверка</dt><dd><span class="mono">14.10.2026</span></dd>
+        <dt>Следующая</dt><dd><span class="mono">14.10.2027</span></dd>
+      </dl>
+      <div class="cert-foot">
+        <span class="sign">Председатель комиссии ________</span>
+        <span class="stamp">УЦ<br>ИКЦ<br>Хабаровск</span>
+      </div>
+    </div>
     </div>
   </div>
 </section>
@@ -1650,13 +1757,14 @@ function render(){
       </span>
     </button>`).join('');
   $('#empty').hidden = found.length > 0;
-  $('#count').textContent = `${found.length} ${plural(found.length,'курс','курса','курсов')}`;
+  $('#count').innerHTML = (state.cat!=='all' ? esc(catName(state.cat)) + ': ' : '') + `${found.length} ${plural(found.length,'курс','курса','курсов')}`
+    + (filtered ? '<button type="button" id="reset">Сбросить</button>' : '');
 }
 
 // Hero search and chips
 function searchFor(q){
-  state.q = q; state.cat = 'all'; state.sec = 'all'; $('#q').value = q; render();
-  document.getElementById('catalog').scrollIntoView();
+  state.q = q; state.cat = 'all'; state.sec = 'all'; state.kind = 'all'; $('#q').value = q; render();
+  document.querySelector('#catalog .toolbar').scrollIntoView();
 }
 $('#heroSearch').addEventListener('submit', e => { e.preventDefault(); searchFor($('#heroQ').value); });
 document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => searchFor(c.dataset.q)));
@@ -1664,8 +1772,10 @@ document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () =
 // Course dialog
 const dlg = $('#dlg'); let current = null;
 $('#grid').addEventListener('click', e => {
-  const card = e.target.closest('.card'); if(!card) return;
-  const x = COURSES[+card.dataset.i]; current = x;
+  const card = e.target.closest('.card'); if(card) openCourse(+card.dataset.i);
+});
+function openCourse(i){
+  const x = COURSES[i]; current = x;
   $('#dlgCat').textContent = catName(x.c);
   $('#dlgTitle').textContent = x.t;
   $('#dlgText').textContent = x.d;
@@ -1673,7 +1783,7 @@ $('#grid').addEventListener('click', e => {
   $('#dlgHours').textContent = x.h + ' ' + plural(x.h,'час','часа','часов');
   $('#dlgPrice').textContent = fmtPrice(x.p) + ' за слушателя';
   dlg.showModal();
-});
+}
 const closeDlg = () => dlg.close();
 $('#dlgClose').addEventListener('click', closeDlg);
 $('#dlgCancel').addEventListener('click', closeDlg);
@@ -1781,6 +1891,100 @@ $('#cookieOk').addEventListener('click', () => { $('#cookie').hidden = true; try
 document.addEventListener('click', e => { const a = e.target.closest('[data-toast]'); if(!a) return; e.preventDefault(); toast(a.dataset.toast); });
 $('#kitBtn').addEventListener('click', () => { $('#f-msg').value = 'Нужен набор обязательного обучения для предприятия: охрана труда, первая помощь, пожарная безопасность, ГО и ЧС, электробезопасность.'; });
 document.addEventListener('click', e => { const a = e.target.closest('a[href="#sveden"]'); if(!a) return; e.preventDefault(); toast('В рабочем сайте здесь будет страница из раздела /sveden/'); });
+
+// ===== Шапка и первый экран, вариант 2 =====
+$('#count').addEventListener('click', e => { if(e.target.id==='reset'){ state.kind = 'all'; state.q = ''; state.cat = 'all'; state.sec = 'all'; $('#q').value = ''; render(); } });
+const nCats = CATS.length-1;
+$('#heroSum').innerHTML = `<span><b>${nCats}</b>${plural(nCats,'направление','направления','направлений')}</span><span><b>${COURSES.length}</b>${plural(COURSES.length,'программа','программы','программ')}</span>`;
+$('#orgCta').addEventListener('click', () => document.querySelector('#whoSeg [data-who="org"]').click());
+
+// Меню «Все курсы»
+$('#megaList').innerHTML = CATS.filter(c=>c.id!=='all').map(c => `<button type="button" data-cat="${c.id}">${esc(c.name)}<span>${COURSES.filter(x=>x.c===c.id).length}</span></button>`).join('');
+$('#megaAll').textContent = `Показать все ${COURSES.length} ${plural(COURSES.length,'программу','программы','программ')} →`;
+function setMega(open){ $('#mega').hidden = !open; $('#allBtn').setAttribute('aria-expanded', open); if(open) setNav(false); }
+function setNav(open){ $('#nav').classList.toggle('open', open); $('#burger').setAttribute('aria-expanded', open); }
+function pickCat(id){
+  setMega(false);
+  state.cat = id; state.sec = 'all'; state.kind = 'all'; state.q = ''; state.all = id==='all'; $('#q').value = '';
+  render(); document.querySelector('#catalog .toolbar').scrollIntoView();
+}
+$('#allBtn').addEventListener('click', () => setMega($('#mega').hidden));
+$('#burger').addEventListener('click', () => { if($('#nav').classList.contains('open')) setMega(false); });
+$('#megaList').addEventListener('click', e => { const b = e.target.closest('button'); if(b) pickCat(b.dataset.cat); });
+$('#megaAll').addEventListener('click', () => pickCat('all'));
+document.addEventListener('click', e => { if(!e.target.closest('.hdr')){ setMega(false); setNav(false); } });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#mega').hidden){ setMega(false); $('#allBtn').focus(); } });
+
+// Компактная строка: включается, когда поиск из баннера ушёл под шапку
+// (в версии для слабовидящих буквы крупнее, поэтому там она включена всегда)
+let heroGone = false;
+function setCompact(){
+  const on = heroGone || document.documentElement.classList.contains('a11y');
+  if($('.hdr').classList.contains('compact') !== on) setNav(false);
+  $('.hdr').classList.toggle('compact', on);
+}
+$('#a11yBtn').addEventListener('click', setCompact);
+new IntersectionObserver(([en]) => {
+  heroGone = !en.isIntersecting && en.boundingClientRect.top < 100; setCompact();
+}, {rootMargin:'-70px 0px 0px 0px'}).observe($('#heroSearch'));
+
+// Поиск с подсказками
+const POPULAR = ['Стропальщик', 'Электробезопасность', 'Работы на высоте', 'Первая помощь', 'Опасных грузов'];
+function suggest(q){
+  const ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = t => { t = t.toLowerCase(); return ws.every(w => t.includes(w)); };
+  const score = x => { const t = x.t.toLowerCase(); return t.startsWith(ws[0]) ? 0 : hit(t) ? 1 : 2; };
+  const items = COURSES.map((x,i) => ({x,i})).filter(({x}) => hit(x.t+' '+x.d+' '+x.s+' '+x.kl))
+    .sort((a,b) => score(a.x)-score(b.x));
+  return {cats: CATS.filter(c => c.id!=='all' && hit(c.name)).slice(0,2), items};
+}
+function attachSuggest(input, box){
+  let opts = [], cur = -1;
+  box.setAttribute('role','listbox'); box.setAttribute('aria-label','Подсказки');
+  input.setAttribute('role','combobox'); input.setAttribute('aria-autocomplete','list');
+  input.setAttribute('aria-controls', box.id); input.setAttribute('aria-expanded','false');
+  const close = () => { box.hidden = true; cur = -1; input.setAttribute('aria-expanded','false'); input.removeAttribute('aria-activedescendant'); };
+  const mark = () => { opts.forEach((o,k) => o.setAttribute('aria-selected', k===cur));
+    if(cur>=0){ input.setAttribute('aria-activedescendant', opts[cur].id); opts[cur].scrollIntoView({block:'nearest'}); } else input.removeAttribute('aria-activedescendant'); };
+  const opt = (act, val, html, cls='') => `<div role="option" class="${cls}" data-act="${act}" data-val="${esc(String(val))}" aria-selected="false">${html}</div>`;
+  const draw = () => {
+    const q = input.value.trim();
+    if(!q) box.innerHTML = '<div class="sug-h">Часто ищут</div>' + POPULAR.map(p => opt('fill', p, `<b>${p}</b>`)).join('');
+    else {
+      const {cats, items} = suggest(q);
+      box.innerHTML = cats.map(c => { const n = COURSES.filter(x=>x.c===c.id).length; return opt('cat', c.id, `<b>${esc(c.name)}</b><small>Направление</small><em>${n} ${plural(n,'курс','курса','курсов')}</em>`); }).join('')
+        + items.slice(0,5).map(({x,i}) => opt('course', i, `<b>${esc(x.t)}</b><small>${esc(x.s)}</small><em>${fmtPrice(x.p)}<i>${x.h} ч</i></em>`)).join('')
+        + (items.length>5 ? opt('find', q, `Показать все: ${items.length} ${plural(items.length,'программа','программы','программ')}`, 'sug-all') : '')
+        + (!cats.length && !items.length ? '<div class="sug-none">Ничего не нашли. Попробуйте короче: «строп», «электро», «высот».</div>' : '');
+    }
+    opts = [...box.querySelectorAll('[role=option]')]; opts.forEach((o,k) => o.id = box.id+'-'+k);
+    cur = -1; mark(); box.hidden = false; input.setAttribute('aria-expanded','true');
+  };
+  const run = o => {
+    const {act, val} = o.dataset;
+    if(act==='fill'){ input.value = val; input.focus(); draw(); return; }
+    close();
+    if(act==='cat') pickCat(val); else if(act==='course') openCourse(+val); else searchFor(val);
+  };
+  input.addEventListener('focus', draw);
+  input.addEventListener('input', draw);
+  input.addEventListener('blur', close);
+  document.addEventListener('pointerdown', e => { if(e.target!==input && !box.contains(e.target)) close(); });
+  box.addEventListener('mousedown', e => e.preventDefault()); // не терять фокус до клика
+  box.addEventListener('click', e => { const o = e.target.closest('[role=option]'); if(o) run(o); });
+  input.addEventListener('keydown', e => {
+    if(e.key==='Escape'){ close(); return; }
+    if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+      e.preventDefault(); if(box.hidden){ draw(); return; }
+      cur += e.key==='ArrowDown' ? 1 : -1; if(cur>=opts.length) cur = -1; if(cur<-1) cur = opts.length-1; mark();
+    } else if(e.key==='Enter'){
+      if(cur>=0 && !box.hidden){ e.preventDefault(); run(opts[cur]); }
+      else { e.preventDefault(); close(); searchFor(input.value); }
+    }
+  });
+}
+attachSuggest($('#heroQ'), $('#heroSug'));
+attachSuggest($('#hdrQ'), $('#hdrSug'));
 
 render();
 </script>
